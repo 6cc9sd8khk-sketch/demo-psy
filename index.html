@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F4F0E8;--paper:#FBF8F2;--ink:#2E3A32;--ink2:#5D6A60;--sage:#8FA58E;--sage-d:#5F7A63;--clay:#C9906E;--line:rgba(46,58,50,.14)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Manrope,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.05;margin:0}
 p{margin:0}a{color:inherit}
@@ -29,7 +29,7 @@ nav a{text-decoration:none;color:var(--ink2);transition:color .2s}nav a:hover{co
 .burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer}
 .burger span{display:block;width:16px;height:1px;background:var(--ink);margin:4px auto;transition:transform .3s}
 /* герой */
-.hero{padding:72px 0 96px;display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.hero{padding-top:72px;padding-bottom:96px;display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
 .tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-d)}
 .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sage)}
 .hero h1{font-size:clamp(46px,6.4vw,92px);margin:22px 0 26px;letter-spacing:-.01em}
@@ -40,7 +40,25 @@ nav a{text-decoration:none;color:var(--ink2);transition:color .2s}nav a:hover{co
 .facts b{display:block;font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:500;line-height:1}
 .facts span{font-size:13px;color:var(--ink2)}
 .portrait{position:relative;aspect-ratio:4/5;border-radius:240px 240px 24px 24px;overflow:hidden;background:linear-gradient(170deg,#DCE3D6,#B9C7B5)}
-.portrait svg{position:absolute;inset:0;width:100%;height:100%}
+.portrait{overflow:visible!important}
+.portrait>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;border-radius:inherit}
+.portrait::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,transparent 60%,rgba(46,58,50,.25))}
+.note{z-index:2}
+.leaf{position:absolute;right:-34px;top:38px;width:150px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid var(--bg);z-index:2}
+.leaf img{width:100%;height:100%;object-fit:cover}
+.aph{margin-top:34px;border-radius:200px 200px 22px 22px;overflow:hidden;aspect-ratio:4/5;max-width:360px}
+.aph img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.room{display:grid;grid-template-columns:1.25fr .8fr .95fr;gap:18px;align-items:end}
+.room figure{margin:0;border-radius:26px;overflow:hidden;position:relative}
+.room figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s}
+.room figure:hover img{transform:scale(1.04)}
+.room .r1{aspect-ratio:4/3}.room .r2{aspect-ratio:3/4.4}.room .r3{aspect-ratio:1/1;margin-bottom:60px}
+.room figcaption{position:absolute;left:16px;bottom:16px;background:rgba(251,248,242,.92);padding:8px 14px;border-radius:999px;font-size:13px}
+.calm{position:relative;border-radius:36px;overflow:hidden;margin:0 16px;min-height:420px;display:flex;align-items:flex-end}
+.calm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.calm::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,40,33,.7),rgba(30,40,33,.1));z-index:1}
+.calm blockquote{position:relative;z-index:2;margin:0;padding:64px;max-width:760px;color:#F4F0E8;font-family:'Cormorant Garamond',serif;font-size:clamp(30px,3.6vw,50px);line-height:1.12}
+.calm blockquote small{display:block;font-family:Manrope;font-size:14px;margin-top:20px;opacity:.75}
 .note{position:absolute;left:-28px;bottom:40px;background:var(--paper);padding:18px 22px;border-radius:18px;box-shadow:0 20px 50px rgba(46,58,50,.12);font-size:14px;max-width:240px}
 .note b{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;margin-bottom:4px}
 /* секции */
@@ -102,6 +120,8 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  nav{position:fixed;inset:72px 0 auto 0;background:var(--bg);flex-direction:column;padding:24px;gap:18px;font-size:20px;transform:translateY(-120%);transition:transform .4s;border-bottom:1px solid var(--line)}
  nav.open{transform:none}.burger{display:block}
  .hero{grid-template-columns:1fr;padding-top:36px;gap:40px}.portrait{max-width:420px}.note{left:12px}
+ .leaf{right:10px;width:110px}.room{grid-template-columns:1fr 1fr}.room .r1{grid-column:1/-1}.room .r3{margin-bottom:0}
+ .calm blockquote{padding:32px 24px}.calm{margin:0 8px;min-height:360px}
  .req,.price,.steps{grid-template-columns:1fr}.steps{gap:26px}
  .about .w,.contact{grid-template-columns:1fr}.contact{padding:32px 22px}.about{margin:0 8px}
  section{padding:64px 0}.facts{gap:24px}
@@ -125,16 +145,8 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="facts"><div><b>9 лет</b><span>практики</span></div><div><b>1 200+</b><span>часов терапии</span></div><div><b>RU · EN</b><span>языки работы</span></div></div>
   </div>
   <div class="portrait rv">
-    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <circle cx="300" cy="110" r="60" fill="#F4F0E8" opacity=".55"/>
-      <path d="M0 360 C80 300 160 330 220 300 S360 250 400 280 V500 H0Z" fill="#9DB09A"/>
-      <path d="M0 410 C90 370 170 400 250 380 S360 350 400 370 V500 H0Z" fill="#7E9880"/>
-      <g fill="none" stroke="#5F7A63" stroke-width="2" stroke-linecap="round">
-        <path d="M120 360 C118 300 124 250 140 200"/><path d="M140 200 C110 190 95 170 92 140 C120 145 138 165 140 200"/>
-        <path d="M134 250 C160 238 176 220 184 196 C158 198 140 218 134 250"/><path d="M126 300 C100 292 86 276 80 252 C104 254 120 270 126 300"/>
-      </g>
-      <g fill="none" stroke="#2E3A32" stroke-width="1.4" opacity=".55"><circle cx="250" cy="230" r="46"/><path d="M204 330 C210 290 230 276 250 276 S292 290 296 330"/></g>
-    </svg>
+    <img src="img/p2.webp" alt="Вера в кабинете у окна">
+    <div class="leaf"><img src="img/p29.webp" alt=""></div>
     <div class="note"><b>Первая встреча</b>знакомство и запрос — 30 минут бесплатно</div>
   </div>
 </div>
@@ -152,7 +164,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div></section>
 
 <section class="about" id="about"><div class="w">
-  <div class="rv"><h2>Привет, я Вера</h2></div>
+  <div class="rv"><h2>Привет, я Вера</h2><div class="aph"><img src="img/p20.webp" alt="Вера с книгой"></div></div>
   <div class="rv">
     <p>Я клинический психолог и работаю в когнитивно-поведенческом подходе с элементами схема-терапии. Мне важно, чтобы терапия была понятной: вы знаете, что мы делаем и зачем.</p>
     <p>Сама пережила переезд в Сербию в 2022 году, поэтому хорошо понимаю, каково начинать с нуля. Принимаю в кабинете на Врачаре и онлайн по всему миру.</p>
@@ -183,6 +195,17 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="rv"><h3>Результат</h3><p>Регулярно сверяемся: что изменилось и что дальше.</p></div>
   </div>
 </div></section>
+
+<section><div class="w">
+  <div class="sh rv"><h2>Кабинет на Врачаре</h2><p>Тихая комната с окнами во двор, мягкий свет и чай. Здесь не нужно «держать лицо».</p></div>
+  <div class="room">
+    <figure class="r1 rv"><img src="img/p27.webp" alt="Окно кабинета" loading="lazy"><figcaption>Свет и тишина</figcaption></figure>
+    <figure class="r2 rv"><img src="img/p26.webp" alt="Растения на подоконнике" loading="lazy"></figure>
+    <figure class="r3 rv"><img src="img/p23.webp" alt="Уголок для чтения" loading="lazy"><figcaption>Уголок ожидания</figcaption></figure>
+  </div>
+</div></section>
+
+<div class="calm rv"><img src="img/p8.webp" alt="" loading="lazy"><blockquote>«Терапия — это не про то, чтобы стать другим человеком. Это про то, чтобы перестать воевать с собой».<small>— из практики</small></blockquote></div>
 
 <section id="faq" class="faq"><div class="w">
   <div class="sh rv"><h2>Частые вопросы</h2></div>
